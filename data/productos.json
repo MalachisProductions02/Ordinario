@@ -1,0 +1,88 @@
+{
+    "productos": [
+        {
+            "categoria": "Metroidvania",
+            "id": 1001,
+            "nombre": "Hollow Knight: Silksong",
+            "precio": 230.0,
+            "stock": 28
+        },
+        {
+            "categoria": "RPG",
+            "id": 1002,
+            "nombre": "Cyberpunk 2077",
+            "precio": 550.0,
+            "stock": 8
+        },
+        {
+            "categoria": "RPG",
+            "id": 1003,
+            "nombre": "The Witcher 3: Wild Hunt",
+            "precio": 400.0,
+            "stock": 20
+        },
+        {
+            "categoria": "Roguelike",
+            "id": 1004,
+            "nombre": "Hades",
+            "precio": 300.0,
+            "stock": 15
+        },
+        {
+            "categoria": "Platformer",
+            "id": 1005,
+            "nombre": "Celeste",
+            "precio": 250.0,
+            "stock": 25
+        },
+        {
+            "categoria": "Simulation",
+            "id": 1006,
+            "nombre": "Stardew Valley",
+            "precio": 200.0,
+            "stock": 40
+        },
+        {
+            "categoria": "Metroidvania",
+            "id": 1007,
+            "nombre": "Hollow Knight",
+            "precio": 150.0,
+            "stock": 50
+        },
+        {
+            "categoria": "Action RPG",
+            "id": 1008,
+            "nombre": "Dark Souls III",
+            "precio": 350.0,
+            "stock": 18
+        },
+        {
+            "categoria": "Platformer",
+            "id": 1009,
+            "nombre": "Ori and the Will of the Wisps",
+            "precio": 280.0,
+            "stock": 22
+        },
+        {
+            "categoria": "Roguelike",
+            "id": 1010,
+            "nombre": "Dead Cells",
+            "precio": 270.0,
+            "stock": 28
+        },
+        {
+            "categoria": "Deck-building",
+            "id": 1011,
+            "nombre": "Slay the Spire",
+            "precio": 220.0,
+            "stock": 35
+        },
+        {
+            "categoria": "Metroidvania",
+            "id": 1012,
+            "nombre": "Hollow Knight: Silksong Collector's Edition",
+            "precio": 350.0,
+            "stock": 10
+        }
+    ]
+}
