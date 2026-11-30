@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(pos_core
     cpp/src/main.cpp
     cpp/src/products.cpp
+    cpp/src/cart.cpp
 )
 
 target_include_directories(pos_core PRIVATE

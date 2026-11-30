@@ -129,8 +129,6 @@ void displayProducts(const Product* products, int count)
         return;
     }
 
-    std::cout << "\n--- MALACHIS STORE ---\n";
-    std::cout << "\n--- CATALOGO ---\n";
 
     for (int i = 0; i < count; i++)
     {
