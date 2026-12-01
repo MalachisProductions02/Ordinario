@@ -108,7 +108,7 @@ Ordinario/
 > *La estructura representa la organización prevista del proyecto; algunos módulos yy archivos todavía están en desarrollo.*
 
 ---
-!(Nazunaaaa)[https://cdn.phototourl.com/anon/2026-12-01-022810e9-e831-43ff-b38e-54733c2c61f4.jpg]
+![Nazunaaaa](https://cdn.phototourl.com/anon/2026-12-01-022810e9-e831-43ff-b38e-54733c2c61f4.jpg)
 
 ## Instalación de dependencias (Requirements)
 
