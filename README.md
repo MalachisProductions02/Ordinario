@@ -65,9 +65,16 @@ Ordinario/
 |
 ├── cpp/
 |   ├── include/
-|   |       └── products.h
+|   |       ├── products.h
+|   |       ├── cart.h
+|   |       ├── payment.h
+|   |       └── sales.h
 |   └── src/
 |       ├── main.cpp
+|       ├── cart.cpp
+|       ├── payment.cpp
+|       ├── prueba.cpp
+|       ├── sales.cpp
 |       └── products.cpp
 |
 ├── data/
@@ -83,8 +90,14 @@ Ordinario/
 |   |   └── js/
 |   └── templates/
 |
+|
 ├── tests/
+|
 ├── tickets/
+|   ├── VENTA_1796102716741.txt
+|   ├── VENTA_1796105598521.txt
+|   └── VENTA_17961078809510.txt
+|
 ├── CMakeLists.txt
 └── README.md
 
