@@ -21,12 +21,12 @@ El objetivo es desarrollar un sistema modular que permita administrar un catálo
 - [x] Carrito de compras.
 - [x] Procesamiento de pagos simulados.
 - [x] Cálculo de subtotales y totales.
+- [x] Generación de tickets.
+- [x] Historial y reportes de ventas.
 
 ### En desarrollo
 - [ ] Sistema de inicio de sesión.
 - [ ] Gestión de empleados y roles.
-- [ ] Generación de tickets.
-- [ ] Historial y reportes de ventas.
 - [ ] Panel de administración.
 - [ ] Interfaz web.
 - [ ] Despliegue en línea.
