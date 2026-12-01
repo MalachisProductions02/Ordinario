@@ -26,9 +26,9 @@ El objetivo es desarrollar un sistema modular que permita administrar un catálo
 - [x] Historial y reportes de ventas.
 - [x] Sistema de inicio de sesión.
 - [x] Gestión de empleados y roles.
+- [x] Panel de administración.
 
 ### En desarrollo
-- [ ] Panel de administración.
 - [ ] Interfaz web.
 - [ ] Despliegue en línea.
 
