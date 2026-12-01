@@ -4,6 +4,7 @@
 #include "cart.h"
 #include "payment.h"
 #include "sales.h"
+#include "employees.h"
 #include <limits>
 
 void showMenu();
@@ -12,6 +13,10 @@ bool showInteger(int &value);
 int main()
 {
     int cantidadProductos = 0;
+
+    int idEmpleado;
+    std::string password;
+    Employee empleado;
 
     Product *productos = loadProducts(
         "data/productos.json",
@@ -22,6 +27,31 @@ int main()
         std::cerr << "No se pudo cargar el catalogo.\n";
         return 1;
     }
+
+    std::cout << "\n--- INICIO DE SESION ---\n";
+    std::cout << "ID de empleado: ";
+
+    if (!showInteger(idEmpleado)) {
+        std::cout << "ID invalido.\n";
+
+        freeProducts(productos);
+
+        return 1;
+    }
+
+    std::cout << "Password: ";
+    std::cin >> password;
+
+    if (!authenticateEmployee("data/empleados.json", idEmpleado, password, empleado)) {
+        std::cout << "\nCredenciales incorrectas.\n";
+
+        freeProducts(productos);
+
+        return 1;
+    }
+
+    std::cout << "\nBienvenido, " << empleado.nombre << ".\n";
+    std::cout << "Rol: " << empleado.rol << ".\n";
 
     Cart carrito;
     initializeCart(carrito);
@@ -286,7 +316,7 @@ int main()
 
                 if (saveProducts("data/productos.json", productos, cantidadProductos)) {
                     if (registerSale(carrito, subtotal, propina, total, nombreMetodo,
-                        "Empleado pendiente", "data/historial_ventas.json", "tickets")) {
+                        empleado.nombre, "data/historial_ventas.json", "tickets")) {
                             std::cout << "\nCompra confirmada.\n";
                             std::cout << "El pago se ha realizado correctamente.\n";
 
