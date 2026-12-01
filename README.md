@@ -108,6 +108,70 @@ Ordinario/
 > *La estructura representa la organización prevista del proyecto; algunos módulos yy archivos todavía están en desarrollo.*
 
 ---
+!(Nazunaaaa)[https://cdn.phototourl.com/anon/2026-12-01-022810e9-e831-43ff-b38e-54733c2c61f4.jpg]
+
+## Instalación de dependencias (Requirements)
+
+Antes de ejecutar MALACHIS STORE, es necesario contar con las herramientas y dependencias necesarias para compilar el núcleo en C++ y ejecutar el servidor web desarrollado en Python.
+
+### 1. Requisitos Previos
+- Python 3.12 o superior.
+- C++ 17 compatible
+- CMake para la configuración del proyecto.
+- Ninja como sistema de configuración.
+- MSYS2 UCRT64 / GCC para compilar el código C++.
+- Git (opcional, para clonar y administrar el repositorio).
+
+### 2. Instalar dependencias de Python
+
+Verificar que Python esté instalado:
+```py -3.12 --version```
+
+Instalar Flask
+```py -3.12 -m pip install flask```
+
+Verificamos la instalación
+```py -3.12 -m flask --version```
+
+### 3. Dependencias de C++
+
+El proyecto utiliza la biblioteca **nlohmann/json** para leer y escribir archivos JSON.
+
+En MSYS2 UCRT64, instalarla mediante:
+```pacman -S mingw-w64-ucrt-x86_64-nlohmann-json```
+
+También se requiere un compilador GCC compatible con C++17, CMake y Ninja.
+
+### 4. Verificar Herramientas
+
+Ejecutar los siguientes comandos en PowerShell
+```powershell
+g++ --version
+cmake --version
+ninja --version
+git --version
+```
+
+### 5. Instalar requirements.txt
+
+En una terminal alojada en la raíz del proyecto ejecuta el siguiente comando:
+```pip install -r requiriments.txt```
+
+### 6. Compilar el proyecto
+
+Desde la carpeta raíz del proyecto:
+```powershell
+cmake -S . -B build -G Ninja
+cmake --build build
+```
+
+Luego:
+```.\build\pos_core.exe```
+
+> **Nota**: *Las dependencias de desarrollo son necesarias para compilar y ejecutar el proyecto. Se está desarrollando una alternativa que utilice Flask para hostear el proyecto sin presentar dificultades.
+
+
+---
 
 ![Nazuna3](https://cdn.phototourl.com/anon/2026-11-29-aa08ae1c-ce8a-41d9-816f-9c33d04158f5.jpg)
 
