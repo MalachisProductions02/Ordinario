@@ -6,8 +6,13 @@
 #include "sales.h"
 #include "employees.h"
 #include <limits>
+#include <fstream>
+#include <iomanip>
+#include <nlohmann/json.hpp>
 
-void showMenu();
+using json = nlohmann::json;
+
+void showMenu(const std::string &rol);
 bool showInteger(int &value);
 
 int main()
@@ -31,7 +36,8 @@ int main()
     std::cout << "\n--- INICIO DE SESION ---\n";
     std::cout << "ID de empleado: ";
 
-    if (!showInteger(idEmpleado)) {
+    if (!showInteger(idEmpleado))
+    {
         std::cout << "ID invalido.\n";
 
         freeProducts(productos);
@@ -42,7 +48,8 @@ int main()
     std::cout << "Password: ";
     std::cin >> password;
 
-    if (!authenticateEmployee("data/empleados.json", idEmpleado, password, empleado)) {
+    if (!authenticateEmployee("data/empleados.json", idEmpleado, password, empleado))
+    {
         std::cout << "\nCredenciales incorrectas.\n";
 
         freeProducts(productos);
@@ -61,7 +68,7 @@ int main()
 
     while (execute)
     {
-        showMenu();
+        showMenu(empleado.rol);
         std::cin >> opcion;
 
         if (std::cin.fail())
@@ -253,17 +260,20 @@ int main()
             std::cout << "2. Tarjeta\n";
             std::cout << "Elige: ";
 
-            if (!showInteger(metodoPago)) {
+            if (!showInteger(metodoPago))
+            {
                 std::cout << "Opcion Invalida.\n";
                 break;
             }
 
             std::string nombreMetodo = "";
 
-            if (metodoPago == 1) {
+            if (metodoPago == 1)
+            {
                 std::cout << "\nIngrese el dinero $";
 
-                if (!(std::cin >> recibido)) {
+                if (!(std::cin >> recibido))
+                {
                     std::cin.clear();
                     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
@@ -274,7 +284,8 @@ int main()
                 pagoExitoso = processCashPayment(total, recibido, cambio);
                 nombreMetodo = "Efectivo";
             }
-            else if (metodoPago == 2) {
+            else if (metodoPago == 2)
+            {
                 std::string numeroTarjeta;
                 std::string nip;
 
@@ -288,59 +299,72 @@ int main()
 
                 nombreMetodo = "Tarjeta";
             }
-            else {
+            else
+            {
                 std::cout << "Metodo de pago invalido.\n";
                 break;
             }
 
-            if (pagoExitoso) {
+            if (pagoExitoso)
+            {
                 bool inventarioValido = true;
 
-                for (int i = 0; i < carrito.cantidad; i++) {
-                    Product* producto = carrito.items[i].producto;
+                for (int i = 0; i < carrito.cantidad; i++)
+                {
+                    Product *producto = carrito.items[i].producto;
 
-                    if (producto == nullptr || producto->stock < carrito.items[i].cantidad) {
+                    if (producto == nullptr || producto->stock < carrito.items[i].cantidad)
+                    {
                         inventarioValido = false;
                         break;
                     }
                 }
 
-                if (!inventarioValido) {
+                if (!inventarioValido)
+                {
                     std::cout << "\nNo hay suficiente inventario para completar la compra.\n";
                     break;
                 }
 
-                for (int i = 0; i < carrito.cantidad; i++) {
+                for (int i = 0; i < carrito.cantidad; i++)
+                {
                     carrito.items[i].producto->stock -= carrito.items[i].cantidad;
                 }
 
-                if (saveProducts("data/productos.json", productos, cantidadProductos)) {
+                if (saveProducts("data/productos.json", productos, cantidadProductos))
+                {
                     if (registerSale(carrito, subtotal, propina, total, nombreMetodo,
-                        empleado.nombre, "data/historial_ventas.json", "tickets")) {
-                            std::cout << "\nCompra confirmada.\n";
-                            std::cout << "El pago se ha realizado correctamente.\n";
+                                     empleado.nombre, "data/historial_ventas.json", "tickets"))
+                    {
+                        std::cout << "\nCompra confirmada.\n";
+                        std::cout << "El pago se ha realizado correctamente.\n";
 
-                            if (metodoPago == 1) {
-                                std::cout << "Cambio $" << cambio << "\n";
-                            }
-
-                            std::cout << "Se genero el ticket correctamente.\n";
-
-                            freeCart(carrito);
+                        if (metodoPago == 1)
+                        {
+                            std::cout << "Cambio $" << cambio << "\n";
                         }
-                        else {
-                            std::cout << "\nError al registrar la venta.\n";
-                        }
+
+                        std::cout << "Se genero el ticket correctamente.\n";
+
+                        freeCart(carrito);
+                    }
+                    else
+                    {
+                        std::cout << "\nError al registrar la venta.\n";
+                    }
                 }
-                else {
-                    for (int i = 0; i < carrito.cantidad; i++) {
+                else
+                {
+                    for (int i = 0; i < carrito.cantidad; i++)
+                    {
                         carrito.items[i].producto->stock += carrito.items[i].cantidad;
                     }
 
                     std::cout << "\nError al actualizar el inventario.\n";
                 }
             }
-            else {
+            else
+            {
                 std::cout << "\nPago rechazado.\n";
             }
             break;
@@ -351,6 +375,286 @@ int main()
             std::cout << "\nCompra cancelada.\n";
             freeCart(carrito);
             execute = false;
+            break;
+        }
+
+        case 7:
+        {
+            if (empleado.rol != "gerente")
+            {
+                std::cout << "\nAcceso denegado. Se requieren permisos de gerente.\n";
+                break;
+            }
+
+            int opcionEmpleado;
+
+            std::cout << "\n--- ADMINISTRACION DE EMPLEADOS ---\n";
+            std::cout << "1. Registrar empleado\n";
+            std::cout << "2. Eliminar empleado\n";
+            std::cout << "3. Modificar empleado\n";
+            std::cout << "Elige una opcion: ";
+
+            if (!showInteger(opcionEmpleado))
+            {
+                std::cout << "Opcion invalida\n";
+                break;
+            }
+
+            if (opcionEmpleado == 1)
+            {
+                Employee nuevoEmpleado;
+
+                std::cout << "\nID: ";
+                if (!showInteger(nuevoEmpleado.id))
+                {
+                    std::cout << "ID invalido.\n";
+                    break;
+                }
+
+                std::cout << "Nombre: ";
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                std::getline(std::cin, nuevoEmpleado.nombre);
+
+                std::cout << "Password.\build: ";
+                std::cin >> nuevoEmpleado.password;
+
+                std::cout << "Rol (gerente/cajero): ";
+                std::cin >> nuevoEmpleado.rol;
+
+                if (addEmployee("data/empleados.json", nuevoEmpleado))
+                {
+                    std::cout << "\nEmpleado registrado correctamente.\n";
+                }
+                else
+                {
+                    std::cout << "\nNo se pudo registrar al empleado. Verifica el ID y el rol.\n";
+                }
+            }
+            else if (opcionEmpleado == 2)
+            {
+                int idEliminar;
+
+                std::cout << "\nID del empleado que desea eliminar: ";
+
+                if (!showInteger(idEliminar))
+                {
+                    std::cout << "ID invalido.\n";
+                    break;
+                }
+
+                if (removeEmployee("data/empleados.json", idEliminar))
+                {
+                    std::cout << "\nEmpleado eliminado correctamente.\n";
+                }
+                else
+                {
+                    std::cout << "\nNo se pudo encontrar o eliminar el empleado.\n";
+                }
+            }
+            else if (opcionEmpleado == 3)
+            {
+                Employee empleadoActualizado;
+                int idModificar;
+
+                std::cout << "\nID del empleado que desea modificar: ";
+
+                if (!showInteger(idModificar))
+                {
+                    std::cout << "ID invalido.\n";
+                    break;
+                }
+
+                std::cout << "Nuevo nombre: ";
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                std::getline(std::cin, empleadoActualizado.nombre);
+
+                std::cout << "Nueva contraseña: ";
+                std::cin >> empleadoActualizado.password;
+
+                std::cout << "Nuevo rol (gerente/cajero): ";
+                std::cin >> empleadoActualizado.rol;
+
+                if (updateEmployee("data/empleados.json", idModificar, empleadoActualizado))
+                {
+                    std::cout << "\nEmpleado actualizado correctamente.\n";
+                }
+                else
+                {
+                    std::cout << "\nNo se pudo actualizar el empleado. Verifica que el ID y el rol sean correctos.\n";
+                }
+            }
+            else
+            {
+                std::cout << "\nOpcion invalida.\n";
+            }
+
+            break;
+        }
+
+        case 8:
+        {
+            int cantidadProductos = 0;
+
+            if (empleado.rol != "gerente") {
+                std::cout << "\nAcceeso denegado. Se requieren permisos de un gerente.\n";
+                break;
+            }
+
+            Product* productos = loadProducts("data/productos.json", cantidadProductos);
+
+            if (productos == nullptr) {
+                std::cout << "\nNo se pudo cargar el catalogo.\n";
+                break;
+            }
+
+            std::cout << "\n--- ALMACEN ---\n";
+            displayProducts(productos, cantidadProductos);
+
+            int idProducto;
+            int opcionInventario;
+
+            std::cout << "\nIngrese el ID del producto: ";
+
+            if (!showInteger(idProducto)) {
+                std::cout << "ID invalido.\n";
+                freeProducts(productos);
+                break;
+            }
+
+            Product* producto = findProduct(productos, cantidadProductos, idProducto);
+
+            if (producto == nullptr) {
+                std::cout << "\nProducto no encontrado.\n";
+                freeProducts(productos);
+                break;
+            }
+
+            std::cout << "\n--- INVTENTARIADO ---\n";
+            std::cout << "1. Modificar precio.\n";
+            std::cout << "2. Reabastecer stock\n";
+            std::cout << "Elige una opcion: ";
+
+            if (!showInteger(opcionInventario)) {
+                std::cout << "Opcion iinvalida.\n";
+                freeProducts(productos);
+                break;
+            }
+
+            if (opcionInventario == 1) {
+                double nuevoPrecio;
+
+                std::cout << "\nPrecio actual $" << producto->precio << "\n";
+                std::cout << "Ingrese el nuevo precio $";
+
+                if (!(std::cin >> nuevoPrecio) || nuevoPrecio <= 0) {
+                    std::cout << "\nPrecio invalido.\n";
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    freeProducts(productos);
+                    break;
+                }
+
+                producto->precio = nuevoPrecio;
+
+                std::cout << "\nPrecio actualizado correctamente.\n";
+            }
+            else if (opcionInventario == 2) {
+                int cantidad;
+
+                std::cout << "\nStock actual: " << producto->stock << "\n";
+                std::cout << "Ingrese la cantidad que desea agregar: ";
+
+                if (!showInteger(cantidad) || cantidad <= 0) {
+                    std::cout << "\nCantidad invalida.\n";
+                    freeProducts(productos);
+                    break;
+                }
+
+                productos->stock += cantidad;
+
+                std::cout << "\nStock actualizado correctamente.\n";
+                std::cout << "Nuevo stock: " << producto->stock << "\n";
+            }
+            else {
+                std::cout << "\nOpcion invalida.\n";
+                freeProducts(productos);
+                break;
+            }
+
+            if (saveProducts("data/productos.json", productos, cantidadProductos)) {
+                std::cout << "\nCambios guardados correctamente.\n";
+            }
+            else {
+                std::cout << "\nNo se pudieron guardar los cambios.\n";
+            }
+
+            freeProducts(productos);
+
+
+            break;
+            
+        }
+
+        case 9:
+        {
+            if (empleado.rol != "gerente") {
+                std::cout << "\nAcceso denegado. Se requieren permisos de gerente.\n";
+                break;
+            }
+
+            std::ifstream archivoHistorial("data/historial_ventas.json");
+
+            if (!archivoHistorial.is_open()) {
+                std::cout << "\nNo se pudo abrir el historial de ventas.\n";
+                break;
+            }
+
+            json historialVentas;
+
+            try {
+                archivoHistorial >> historialVentas;
+            }
+            catch (...) {
+                std::cout << "\nError al leer el historial de ventas.\n";
+            }
+
+            archivoHistorial.close();
+
+            if (!historialVentas.contains("ventas") || !historialVentas["ventas"].is_array()){
+                std::cout << "\nEl historial de ventas no tiene un formato valido.\n";
+                break;
+            }
+
+            int cantidadVentas = historialVentas["ventas"].size();
+            double totalIngresos = 0.0;
+
+            std::cout << "\n--- REPORTE DE VENTAS ---\n";
+
+            if (cantidadVentas == 0) {
+                std::cout << "\nNo hay ventas registradas.\n";
+                break;
+            }
+
+            for (const auto& venta : historialVentas["ventas"]) {
+                totalIngresos += venta.value("total", 0.0);
+            }
+
+            std::cout << "\nCantidad de ventas: " << cantidadVentas << "\n";
+            std::cout << std::fixed << std::setprecision(2);
+            std::cout << "Ingresos totales $" << totalIngresos << "\n";
+            std::cout << "\n--- HISTORIAL DE VENTAS ---\n";
+
+            for (const auto& venta : historialVentas["ventas"]) {
+                std::cout << "\nID: " << venta.value("id", "Sin ID") << "\n";
+                std::cout << "Fecha: " << venta.value("fecha", "Sin fecha") << "\n";
+                std::cout << "Empleado: " << venta.value("empleado", "Sin empleado") << "\n";
+                std::cout << "Metodo de pago: " << venta.value("metodo_pago", "Desconocido") << "\n";
+                std::cout << "Subtotal: $" << venta.value("subtotal", 0.0) << "\n";
+                std::cout << "Propina: $" << venta.value("propina", 0.0) << "\n";
+                std::cout << "Total: $" << venta.value("total", 0.0) << "\n";
+                std::cout << "-------------------------------\n"; 
+            }
+
             break;
         }
 
@@ -368,7 +672,7 @@ int main()
     return 0;
 }
 
-void showMenu()
+void showMenu(const std::string &rol)
 {
     std::cout << "\n--- MALACHIS STORE ---\n";
     std::cout << "-------------------------\n";
@@ -379,7 +683,15 @@ void showMenu()
     std::cout << "3. Mostrar carrito\n";
     std::cout << "4. Eliminar producto del carrito\n";
     std::cout << "5. Finalizar compra\n";
-    std::cout << "6. Cancelar compra\n";
+
+    if (rol == "gerente")
+    {
+        std::cout << "7. Administrar empleados\n";
+        std::cout << "8. Administrar inventario\n";
+        std::cout << "9. Reportes de ventas\n";
+    }
+
+    std::cout << "6. Cerrar sesion\n";
 }
 
 bool showInteger(int &value)

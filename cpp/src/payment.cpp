@@ -36,8 +36,7 @@ bool processCardPayment(const std::string &cardNumber, const std::string &nip,
 
     if (!input.is_open())
     {
-        std::cerr << "No se pudo abrir el archivo del banco: ";
-
+        std::cerr << "No se pudo abrir el archivo del banco.\n";
         return false;
     }
 
@@ -49,54 +48,65 @@ bool processCardPayment(const std::string &cardNumber, const std::string &nip,
     }
     catch (...)
     {
-        std::cerr << "Error al leer el archivo bancario. \n";
+        std::cerr << "Error al leer el archivo bancario.\n";
         return false;
     }
 
     input.close();
 
-    bool tarjetaEncontrada = false;
+    if (!banco.contains("tarjetas") || !banco["tarjetas"].is_array())
+    {
+        std::cerr << "Estructura del archivo bancario invalida.\n";
+        return false;
+    }
 
     for (auto &tarjeta : banco["tarjetas"])
     {
         if (tarjeta["numero"] == cardNumber)
         {
-            tarjetaEncontrada = true;
-
             if (tarjeta["nip"] != nip)
             {
-                std::cout << "NIP incorrecto. \n";
-
+                std::cout << "NIP incorrecto.\n";
                 return false;
             }
 
-            if (tarjeta["saldo"] < total)
+            if (total <= 0 || tarjeta["saldo"].get<double>() < total)
             {
-                std::cout << "Saldo insuficiente. \n";
-
+                std::cout << "Saldo insuficiente.\n";
                 return false;
             }
 
-            tarjeta["saldo"] = tarjeta["saldo"].get<double>() - total;
+            double saldoAnterior = tarjeta["saldo"].get<double>();
+            double saldoNuevo = saldoAnterior - total;
+
+            tarjeta["saldo"] = saldoNuevo;
 
             std::ofstream output(bankFile);
 
             if (!output.is_open())
             {
-                std::cerr << "No se pudo actualizar el saldo de la tarjeta. \n";
+                std::cerr << "No se pudo actualizar el saldo de la tarjeta.\n";
+                return false;
             }
 
             output << banco.dump(4);
             output.close();
 
+            if (!output)
+            {
+                std::cerr << "Error al guardar el nuevo saldo.\n";
+                return false;
+            }
+
+            std::cout << "\nPago con tarjeta aprobado.\n";
+            std::cout << "Saldo anterior: $" << saldoAnterior << "\n";
+            std::cout << "Cantidad descontada: $" << total << "\n";
+            std::cout << "Saldo restante: $" << saldoNuevo << "\n";
+
             return true;
         }
     }
 
-    if (!tarjetaEncontrada)
-    {
-        std::cout << "Tarjeta no encontrada. \n";
-    }
-
+    std::cout << "Tarjeta no encontrada.\n";
     return false;
 }

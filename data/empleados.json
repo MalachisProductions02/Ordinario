@@ -14,8 +14,8 @@
         },
         {
             "id": 102,
-            "nombre": "Cajero 2",
-            "password": "cajero456",
+            "nombre": "Cajero 1.0",
+            "password": "cajero",
             "rol": "cajero"
         }
     ]

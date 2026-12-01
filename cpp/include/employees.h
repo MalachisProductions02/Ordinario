@@ -12,4 +12,10 @@ struct Employee {
 
 bool authenticateEmployee(const std::string& filePath, int id, const std::string& password, Employee& employee);
 
+bool addEmployee(const std::string& filePath, const Employee& employee);
+
+bool removeEmployee(const std::string& filePath, int id);
+
+bool updateEmployee(const std::string& filePath, int id, const Employee& updatedEmployee);
+
 #endif
