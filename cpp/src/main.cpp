@@ -1,7 +1,9 @@
+
 #include <iostream>
 #include "products.h"
 #include "cart.h"
 #include "payment.h"
+#include "sales.h"
 #include <limits>
 
 void showMenu();
@@ -58,16 +60,16 @@ int main() {
                 int cantidad;
 
                 std::cout << "\nIngrese el ID del producto: ";
-                
+
                 if (!showInteger(id)) {
-                    std::cout << "ID invalido\n";
+                    std::cout << "ID invalido.\n";
                     break;
                 }
 
                 std::cout << "Ingrese una cantidad: ";
 
                 if (!showInteger(cantidad)) {
-                    std::cout << "Cantidad invalida\n";
+                    std::cout << "Cantidad invalida.\n";
                     break;
                 }
 
@@ -137,6 +139,7 @@ int main() {
                 double cambio = 0.0;
 
                 int opcionPropina;
+                bool propinaValida = true;
 
                 std::cout << "\n--- PAGO ---\n";
                 std::cout << "Subtotal $" << subtotal << "\n";
@@ -145,7 +148,7 @@ int main() {
                 std::cout << "1. 10%\n";
                 std::cout << "2. 15%\n";
                 std::cout << "3. 20%\n";
-                std::cout << "4. Custom\n";
+                std::cout << "4. Personalizada\n";
                 std::cout << "Opcion: ";
 
                 if (!showInteger(opcionPropina)) {
@@ -154,26 +157,44 @@ int main() {
                 }
 
                 switch (opcionPropina) {
-                    case 1: porcentaje = 10; break;
-                    case 2: porcentaje = 15; break;
-                    case 3: porcentaje = 20; break;
+                    case 1:
+                        porcentaje = 10;
+                        break;
+
+                    case 2:
+                        porcentaje = 15;
+                        break;
+
+                    case 3:
+                        porcentaje = 20;
+                        break;
 
                     case 4:
+                    {
+                        int porcentajePersonalizado;
+
                         std::cout << "Ingrese el porcentaje: ";
-                        if (!showInteger(opcionPropina) || opcionPropina < 0) {
+
+                        if (!showInteger(porcentajePersonalizado) ||
+                            porcentajePersonalizado < 0) {
+
                             std::cout << "Porcentaje invalido.\n";
-                            break;
+                            propinaValida = false;
+                        }
+                        else {
+                            porcentaje = porcentajePersonalizado;
                         }
 
-                        porcentaje = opcionPropina;
                         break;
+                    }
 
                     default:
                         std::cout << "Opcion invalida.\n";
+                        propinaValida = false;
                         break;
                 }
 
-                if (opcionPropina < 1 || opcionPropina > 4) {
+                if (!propinaValida) {
                     break;
                 }
 
@@ -187,17 +208,65 @@ int main() {
 
                 if (!(std::cin >> recibido)) {
                     std::cin.clear();
-                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cin.ignore(
+                        std::numeric_limits<std::streamsize>::max(),
+                        '\n'
+                    );
+
                     std::cout << "Cantidad invalida.\n";
                     break;
                 }
 
                 if (processCashPayment(total, recibido, cambio)) {
-                    std::cout << "\nPago aprobado.\n";
-                    std::cout << "Cambio $" << cambio << "\n";
+                    bool inventarioValido = true;
+
+                    for (int i = 0; i < carrito.cantidad; i++) {
+                        Product* producto = carrito.items[i].producto;
+
+                        if (producto == nullptr ||
+                            producto->stock < carrito.items[i].cantidad) {
+
+                            inventarioValido = false;
+                            break;
+                        }
+                    }
+
+                    if (!inventarioValido) {
+                        std::cout << "\nNo hay suficiente inventario para completar la compra.\n";
+                        break;
+                    }
+
+                    for (int i = 0; i < carrito.cantidad; i++) {
+                        carrito.items[i].producto->stock -=
+                            carrito.items[i].cantidad;
+                    }
+
+                    if (saveProducts("data/productos.json", productos, cantidadProductos)) {
+                        if (registerSale(carrito, subtotal, propina, total,
+                            "Efectivo", "Empleado pendiente", "data/historial_ventas.json",
+                            "tickets")) {
+                                std::cout << "\nCompra confirmada.\n";
+                                std::cout << "El pago se ha confirmado correctamente.\n";
+                                std::cout << "Cambio $" << cambio << "\n";
+                                std::cout << "Se generó el ticket correctamente.\n";
+
+                                freeCart(carrito);
+                            }
+                            else {
+                                std::cout << "\nError al registrar la venta.\n";
+                            }
+                    }
+                    else {
+                        for (int i = 0; i < carrito.cantidad; i++) {
+                            carrito.items[i].producto->stock +=
+                                carrito.items[i].cantidad;
+                        }
+
+                        std::cout << "\nError al actualizar el inventario.\n";
+                    }
                 }
                 else {
-                    std::cout << "\nPago rechazado. Dinero insuficiente.\n";
+                    std::cout << "\nPago rechazado. No hay suficiente dinero.\n";
                 }
 
                 break;
@@ -219,7 +288,7 @@ int main() {
         }
     }
 
-
+    freeCart(carrito);
     freeProducts(productos);
 
     return 0;
@@ -236,7 +305,6 @@ void showMenu() {
     std::cout << "4. Eliminar producto del carrito\n";
     std::cout << "5. Finalizar compra\n";
     std::cout << "6. Cancelar compra\n";
-
 }
 
 bool showInteger(int& value) {

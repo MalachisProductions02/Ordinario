@@ -11,6 +11,7 @@ add_executable(pos_core
     cpp/src/products.cpp
     cpp/src/cart.cpp
     cpp/src/payment.cpp
+    cpp/src/sales.cpp
 )
 
 target_include_directories(pos_core PRIVATE
