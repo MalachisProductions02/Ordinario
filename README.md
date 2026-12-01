@@ -18,13 +18,13 @@ El objetivo es desarrollar un sistema modular que permita administrar un catálo
 - [x] Búsqueda de videojuegos mediante su ID.
 - [x] Actualización del inventario.
 - [x] Guardado de cambios en archivos JSON.
+- [x] Carrito de compras.
+- [x] Procesamiento de pagos simulados.
+- [x] Cálculo de subtotales y totales.
 
 ### En desarrollo
 - [ ] Sistema de inicio de sesión.
-- [ ] Geestión de empleados y roles.
-- [ ] Carrito de compras.
-- [ ] Cálculo de subtotales y totales.
-- [ ] Procesamiento de pagos simulados.
+- [ ] Gestión de empleados y roles.
 - [ ] Generación de tickets.
 - [ ] Historial y reportes de ventas.
 - [ ] Panel de administración.
