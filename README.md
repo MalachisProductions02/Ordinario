@@ -24,10 +24,10 @@ El objetivo es desarrollar un sistema modular que permita administrar un catálo
 - [x] Cálculo de subtotales y totales.
 - [x] Generación de tickets.
 - [x] Historial y reportes de ventas.
+- [x] Sistema de inicio de sesión.
+- [x] Gestión de empleados y roles.
 
 ### En desarrollo
-- [ ] Sistema de inicio de sesión.
-- [ ] Gestión de empleados y roles.
 - [ ] Panel de administración.
 - [ ] Interfaz web.
 - [ ] Despliegue en línea.
@@ -68,6 +68,7 @@ Ordinario/
 |   |       ├── products.h
 |   |       ├── cart.h
 |   |       ├── payment.h
+|   |       ├── employees.h
 |   |       └── sales.h
 |   └── src/
 |       ├── main.cpp
@@ -75,6 +76,7 @@ Ordinario/
 |       ├── payment.cpp
 |       ├── prueba.cpp
 |       ├── sales.cpp
+|       ├── employee.cpp
 |       └── products.cpp
 |
 ├── data/
