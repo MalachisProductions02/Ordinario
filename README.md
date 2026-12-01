@@ -20,6 +20,7 @@ El objetivo es desarrollar un sistema modular que permita administrar un catálo
 - [x] Guardado de cambios en archivos JSON.
 - [x] Carrito de compras.
 - [x] Procesamiento de pagos simulados.
+- [x] Acceso a un banco virtual que almacena tarjetas virtuales.
 - [x] Cálculo de subtotales y totales.
 - [x] Generación de tickets.
 - [x] Historial y reportes de ventas.
