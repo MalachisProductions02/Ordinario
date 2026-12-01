@@ -17,6 +17,42 @@
             "propina": 550.0,
             "subtotal": 5500.0,
             "total": 6050.0
+        },
+        {
+            "empleado": "Empleado pendiente",
+            "fecha": "2026-12-01 00:13:18",
+            "id": "VENTA_1796105598521",
+            "metodo_pago": "Efectivo",
+            "productos": [
+                {
+                    "cantidad": 10,
+                    "id": 1002,
+                    "nombre": "Cyberpunk 2077",
+                    "precio_unitario": 550.0,
+                    "subtotal": 5500.0
+                }
+            ],
+            "propina": 550.0,
+            "subtotal": 5500.0,
+            "total": 6050.0
+        },
+        {
+            "empleado": "Empleado pendiente",
+            "fecha": "2026-12-01 00:50:09",
+            "id": "VENTA_1796107809510",
+            "metodo_pago": "Tarjeta",
+            "productos": [
+                {
+                    "cantidad": 2,
+                    "id": 1002,
+                    "nombre": "Cyberpunk 2077",
+                    "precio_unitario": 550.0,
+                    "subtotal": 1100.0
+                }
+            ],
+            "propina": 110.0,
+            "subtotal": 1100.0,
+            "total": 1210.0
         }
     ]
 }
