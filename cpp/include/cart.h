@@ -21,12 +21,16 @@ void initializeCart(Cart& cart);
 // Indica si se pudo agregar o no
 bool addToCart(Cart& cart, Product* producto, int cantidad);
 
+// Indica si se pudo quitar o no
 bool removeFromCart(Cart& cart, int productId);
 
+// Calcula el total
 double calculateTotal(const Cart& cart);
 
+// Imprime el carrito
 void displayCart(const Cart& cart);
 
+// Vacía el carrito
 void freeCart(Cart& cart);
 
 #endif
