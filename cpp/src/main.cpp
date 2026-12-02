@@ -15,12 +15,13 @@ using json = nlohmann::json;
 // HOLA
 
 void showMenu(const std::string &rol);
-bool showInteger(int &value);
+bool showInteger(int &value); 
 
 int main()
 {
-    int cantidadProductos = 0;
+    int cantidadProductos = 0; // Sin productos
 
+    // Lee la info del empleado y permite o niega el acceso
     int idEmpleado;
     std::string password;
     Employee empleado;
@@ -63,13 +64,15 @@ int main()
     std::cout << "Rol: " << empleado.rol << ".\n";
 
     Cart carrito;
-    initializeCart(carrito);
+    initializeCart(carrito); // Inicializa el carrito
 
     int opcion = 0;
     bool execute = true;
 
+    // Mientras se ejecute
     while (execute)
     {
+        // Muestra el menu de opciones
         showMenu(empleado.rol);
         std::cin >> opcion;
 
@@ -86,12 +89,14 @@ int main()
 
         switch (opcion)
         {
+            // Muestra los productos
         case 1:
         {
             displayProducts(productos, cantidadProductos);
             break;
         }
 
+        // Busca un producto y lo agrega
         case 2:
         {
             int id;
@@ -109,13 +114,13 @@ int main()
 
             if (!showInteger(cantidad))
             {
-                std::cout << "Cantidad invalida.\n";
+                std::cout << "Cantidad invalida.\n"; // Si no es una cantidad válida, la rebota
                 break;
             }
 
             if (cantidad <= 0)
             {
-                std::cout << "La cantidad debe ser mayor que cero.\n";
+                std::cout << "La cantidad debe ser mayor que cero.\n"; // Si la cantidad es menor o igual a 0, la rebota
                 break;
             }
 
@@ -123,28 +128,30 @@ int main()
 
             if (producto == nullptr)
             {
-                std::cout << "Producto no encontrado.\n";
+                std::cout << "Producto no encontrado.\n"; // Si el id no coincide, lo rebota
                 break;
             }
 
             if (addToCart(carrito, producto, cantidad))
             {
-                std::cout << "\nProducto agregado al carrito.\n";
+                std::cout << "\nProducto agregado al carrito.\n"; // Si funciona, se agrega
             }
             else
             {
-                std::cout << "\nNo se pudo agregar el producto. Revisar existencia.\n";
+                std::cout << "\nNo se pudo agregar el producto. Revisar existencia.\n"; // No se agrega si no se pudo
             }
 
             break;
         }
 
+        // Muestra el carrito
         case 3:
         {
             displayCart(carrito);
             break;
         }
 
+        // Elimina un producto
         case 4:
         {
             int id;
@@ -169,6 +176,7 @@ int main()
             break;
         }
 
+        // Procesa el pago
         case 5:
         {
             if (carrito.cantidad == 0)
@@ -199,6 +207,7 @@ int main()
             std::cout << "4. Personalizada\n";
             std::cout << "Opcion: ";
 
+            // Calcula la propina dependiendo de la opcion que escoja
             if (!showInteger(opcionPropina))
             {
                 std::cout << "Opcion invalida.\n";
@@ -262,6 +271,7 @@ int main()
             std::cout << "2. Tarjeta\n";
             std::cout << "Elige: ";
 
+            // Paga
             if (!showInteger(metodoPago))
             {
                 std::cout << "Opcion Invalida.\n";
@@ -270,6 +280,7 @@ int main()
 
             std::string nombreMetodo = "";
 
+            // Efectivo
             if (metodoPago == 1)
             {
                 std::cout << "\nIngrese el dinero $";
@@ -286,6 +297,7 @@ int main()
                 pagoExitoso = processCashPayment(total, recibido, cambio);
                 nombreMetodo = "Efectivo";
             }
+            // Tarjeta
             else if (metodoPago == 2)
             {
                 std::string numeroTarjeta;
@@ -307,6 +319,7 @@ int main()
                 break;
             }
 
+            // Verifica el pago
             if (pagoExitoso)
             {
                 bool inventarioValido = true;
