@@ -372,7 +372,7 @@ int main()
             break;
         }
 
-        case 6:
+        case 6: // para este caso se utiliza para dar por invalido la compra y el break para salir del bucle y finalizar la ejecucion del programa.
         {
             std::cout << "\nCompra cancelada.\n";
             freeCart(carrito);
@@ -380,15 +380,15 @@ int main()
             break;
         }
 
-        case 7:
+        case 7: // Administracion de empleados; esto se requiere para que solo el gerente pueda registrar, eliminar o modificar empleados de la tienda de la cual realiza la serie de if's para condicionar las acciones cada rol, todo esto se guarda en el archivo de empleados.json.
         {
-            if (empleado.rol != "gerente")
+            if (empleado.rol != "gerente") // para este caso se utiliza para dar por invalido el requerimiento por falta de permisos y el break para salir del bucle y finalizar la ejecucion.
             {
                 std::cout << "\nAcceso denegado. Se requieren permisos de gerente.\n";
                 break;
             }
 
-            int opcionEmpleado;
+            int opcionEmpleado; //Se declara la variable opcionEmpleado para almacenar la opcion que el usuario elija en el menu de administracion de empleados.
 
             std::cout << "\n--- ADMINISTRACION DE EMPLEADOS ---\n";
             std::cout << "1. Registrar empleado\n";
@@ -396,13 +396,13 @@ int main()
             std::cout << "3. Modificar empleado\n";
             std::cout << "Elige una opcion: ";
 
-            if (!showInteger(opcionEmpleado))
+            if (!showInteger(opcionEmpleado)) //Valida la entrada, de ser caso contrario se muestra un mensaje de error y se sale del bucle.
             {
                 std::cout << "Opcion invalida\n";
                 break;
             }
 
-            if (opcionEmpleado == 1)
+            if (opcionEmpleado == 1) //Una vez que el gerente elige la opcion 1, se procede a registrar un nuevo empleado, solicitando los datos necesarios y validando la entrada del ID.
             {
                 Employee nuevoEmpleado;
 
@@ -432,7 +432,7 @@ int main()
                     std::cout << "\nNo se pudo registrar al empleado. Verifica el ID y el rol.\n";
                 }
             }
-            else if (opcionEmpleado == 2)
+            else if (opcionEmpleado == 2) //Una vez que el gerente elige la opcion 2, se procede a eliminar un empleado existente, solicitando el ID del empleado a eliminar y validando la entrada del ID.
             {
                 int idEliminar;
 
@@ -453,7 +453,7 @@ int main()
                     std::cout << "\nNo se pudo encontrar o eliminar el empleado.\n";
                 }
             }
-            else if (opcionEmpleado == 3)
+            else if (opcionEmpleado == 3) //Una vez que el gerente elige la opcion 3, se procede a modificar un empleado existente, solicitando el ID del empleado a modificar y validando la entrada del ID. Luego se solicitan los nuevos datos del empleado y se actualizan en el archivo.
             {
                 Employee empleadoActualizado;
                 int idModificar;
@@ -493,18 +493,18 @@ int main()
             break;
         }
 
-        case 8:
+        case 8: // Administracion de inventario; esto se requiere para que solo el gerente pueda registrar, eliminar o modificar productos de la tienda de la cual realiza la serie de if's para condicionar las acciones cada rol, cabe destacar que permite que cada accion se realize de manera correcta y se guarde en el archivo de productos.json.
         {
             int cantidadProductos = 0;
 
-            if (empleado.rol != "gerente") {
+            if (empleado.rol != "gerente") { //valida que el empleado tenga el rol de gerente, de lo contrario se muestra un mensaje de acceso denegado y se sale del bucle.
                 std::cout << "\nAcceeso denegado. Se requieren permisos de un gerente.\n";
                 break;
             }
 
-            Product* productos = loadProducts("data/productos.json", cantidadProductos);
+            Product* productos = loadProducts("data/productos.json", cantidadProductos); //Usado para cargar los productos desde el archivo productos.json y almacenar la cantidad de productos en la variable cantidadProductos.
 
-            if (productos == nullptr) {
+            if (productos == nullptr) { //Valida si la carga de productos fue exitosa, de lo contrario se muestra un mensaje de error y se sale del bucle.
                 std::cout << "\nNo se pudo cargar el catalogo.\n";
                 break;
             }
@@ -517,13 +517,13 @@ int main()
 
             std::cout << "\nIngrese el ID del producto: ";
 
-            if (!showInteger(idProducto)) {
+            if (!showInteger(idProducto)) { //Requerido para validar la entrada del ID del producto, de ser caso contrario se muestra un mensaje de error y se sale del bucle.
                 std::cout << "ID invalido.\n";
                 freeProducts(productos);
                 break;
             }
 
-            Product* producto = findProduct(productos, cantidadProductos, idProducto);
+            Product* producto = findProduct(productos, cantidadProductos, idProducto); //Puntero a la estructura Product que se utiliza para buscar un producto en el arreglo de productos cargado previamente, utilizando el ID ingresado por el usuario.
 
             if (producto == nullptr) {
                 std::cout << "\nProducto no encontrado.\n";
@@ -531,24 +531,24 @@ int main()
                 break;
             }
 
-            std::cout << "\n--- INVTENTARIADO ---\n";
+            std::cout << "\n--- INVTENTARIADO ---\n"; //Menu de opciones para modificar el precio o reabastecer el stock del producto seleccionado.
             std::cout << "1. Modificar precio.\n";
             std::cout << "2. Reabastecer stock\n";
             std::cout << "Elige una opcion: ";
 
-            if (!showInteger(opcionInventario)) {
+            if (!showInteger(opcionInventario)) { //Valida la entrada de la opcion del menu, de ser caso contrario se muestra un mensaje de error y se sale del bucle.
                 std::cout << "Opcion iinvalida.\n";
                 freeProducts(productos);
                 break;
             }
 
-            if (opcionInventario == 1) {
+            if (opcionInventario == 1) { //Si el usuario elige la opcion 1, se procede a modificar el precio del producto seleccionado, solicitando el nuevo precio y validando la entrada del mismo.
                 double nuevoPrecio;
 
                 std::cout << "\nPrecio actual $" << producto->precio << "\n";
                 std::cout << "Ingrese el nuevo precio $";
 
-                if (!(std::cin >> nuevoPrecio) || nuevoPrecio <= 0) {
+                if (!(std::cin >> nuevoPrecio) || nuevoPrecio <= 0) { //Valida la entrada del precio y que sea mayor a cero, de ser caso contrario se muestra un mensaje de error.
                     std::cout << "\nPrecio invalido.\n";
                     std::cin.clear();
                     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -560,30 +560,30 @@ int main()
 
                 std::cout << "\nPrecio actualizado correctamente.\n";
             }
-            else if (opcionInventario == 2) {
+            else if (opcionInventario == 2) { //Cuando se elige la opcion 2, se procede a reabastecer el stock del producto seleccionado, solicitando la cantidad a agregar y validando la entrada de la misma.
                 int cantidad;
 
                 std::cout << "\nStock actual: " << producto->stock << "\n";
                 std::cout << "Ingrese la cantidad que desea agregar: ";
 
-                if (!showInteger(cantidad) || cantidad <= 0) {
+                if (!showInteger(cantidad) || cantidad <= 0) { //Validacion de entrada de la cantidad a agregar, de ser caso contrario se muestra un mensaje de error.
                     std::cout << "\nCantidad invalida.\n";
                     freeProducts(productos);
                     break;
                 }
 
-                productos->stock += cantidad;
+                productos->stock += cantidad; //Actuliza el stock del producto sumando la cantidad ingresada por el usuario al stock del mismo.
 
-                std::cout << "\nStock actualizado correctamente.\n";
+                std::cout << "\nStock actualizado correctamente.\n"; //Valideacion de que el stock se actualizo correctamente y se muestra el nuevo stock del producto.
                 std::cout << "Nuevo stock: " << producto->stock << "\n";
             }
             else {
-                std::cout << "\nOpcion invalida.\n";
+                std::cout << "\nOpcion invalida.\n"; //Bote de error en caso de que el usuario ingrese una opcion no valida en el menu de inventario.
                 freeProducts(productos);
                 break;
             }
 
-            if (saveProducts("data/productos.json", productos, cantidadProductos)) {
+            if (saveProducts("data/productos.json", productos, cantidadProductos)) { //Guarda los cambios realizados en el inventario en el archivo productos.json, de ser exitoso se muestra un mensaje de confirmacion, de lo contrario se muestra un mensaje de error.
                 std::cout << "\nCambios guardados correctamente.\n";
             }
             else {
@@ -597,32 +597,32 @@ int main()
             
         }
 
-        case 9:
+        case 9: // Reportes de ventas; esto se requiere para que solo el que tenga rol gerente pueda ver el historial de ventas y los ingresos totales de la tienda, esto se realiza mediante la lectura del archivo historial_ventas.json y se muestra en pantalla.
         {
-            if (empleado.rol != "gerente") {
+            if (empleado.rol != "gerente") { //Validacion de que el empleado tenga el rol de gerente, de lo contrario se muestra un mensaje de acceso denegado.
                 std::cout << "\nAcceso denegado. Se requieren permisos de gerente.\n";
                 break;
             }
 
-            std::ifstream archivoHistorial("data/historial_ventas.json");
+            std::ifstream archivoHistorial("data/historial_ventas.json"); //Llamada a la libreria fstream para abrir el archivo historial_ventas.json y leer su contenido.
 
-            if (!archivoHistorial.is_open()) {
+            if (!archivoHistorial.is_open()) { //Validacion de que el archivo se haya abierto correctamente, de lo contrario se muestra un mensaje de error.
                 std::cout << "\nNo se pudo abrir el historial de ventas.\n";
                 break;
             }
 
-            json historialVentas;
+            json historialVentas; // Se declara un objeto de tipo json para almacenar el contenido del archivo historial_ventas.json.
 
-            try {
+            try { //Valida que el contenido del archivo tenga un formato valido, de lo contrario se muestra un mensaje de error.
                 archivoHistorial >> historialVentas;
             }
             catch (...) {
                 std::cout << "\nError al leer el historial de ventas.\n";
             }
 
-            archivoHistorial.close();
+            archivoHistorial.close(); //Cierra el archivo historial_ventas.json cuando se ha leido su contenido.
 
-            if (!historialVentas.contains("ventas") || !historialVentas["ventas"].is_array()){
+            if (!historialVentas.contains("ventas") || !historialVentas["ventas"].is_array()){ //Valida que el contenido del archivo tenga un formato valido, de lo contrario se muestra un mensaje de error.
                 std::cout << "\nEl historial de ventas no tiene un formato valido.\n";
                 break;
             }
@@ -630,14 +630,14 @@ int main()
             int cantidadVentas = historialVentas["ventas"].size();
             double totalIngresos = 0.0;
 
-            std::cout << "\n--- REPORTE DE VENTAS ---\n";
+            std::cout << "\n--- REPORTE DE VENTAS ---\n"; //Muestra el reporte de ventas, incluyendo la cantidad de ventas y los ingresos totales, asi como el historial de ventas con los detalles de cada venta.
 
-            if (cantidadVentas == 0) {
+            if (cantidadVentas == 0) { //Validacion de que haya ventas registradas, de lo contrario se muestra un mensaje indicando que no hay ventas registradas.
                 std::cout << "\nNo hay ventas registradas.\n";
                 break;
             }
 
-            for (const auto& venta : historialVentas["ventas"]) {
+            for (const auto& venta : historialVentas["ventas"]) { //Itera sobre cada venta registrada en el historial de ventas y suma el total de ingresos de todas las ventas.
                 totalIngresos += venta.value("total", 0.0);
             }
 
@@ -660,7 +660,7 @@ int main()
             break;
         }
 
-        default:
+        default: //Bote de error en caso de que el usuario ingrese una opcion no valida en el menu principal.
         {
             std::cout << "\nOpcion no valida.\n";
             break;
@@ -674,7 +674,7 @@ int main()
     return 0;
 }
 
-void showMenu(const std::string &rol)
+void showMenu(const std::string &rol) //Imprime el menu principal de la aplicacion, mostrando las opciones disponibles segun el rol del empleado que ha iniciado sesion.
 {
     std::cout << "\n--- MALACHIS STORE ---\n";
     std::cout << "-------------------------\n";
@@ -686,7 +686,7 @@ void showMenu(const std::string &rol)
     std::cout << "4. Eliminar producto del carrito\n";
     std::cout << "5. Finalizar compra\n";
 
-    if (rol == "gerente")
+    if (rol == "gerente") //Valida el rol del empleado, si es gerente se muestran las opciones de administracion de empleados, inventario y reportes de ventas.
     {
         std::cout << "7. Administrar empleados\n";
         std::cout << "8. Administrar inventario\n";
@@ -696,7 +696,7 @@ void showMenu(const std::string &rol)
     std::cout << "6. Cerrar sesion\n";
 }
 
-bool showInteger(int &value)
+bool showInteger(int &value) //Valida que la entrada del usuario sea un numero entero, de lo contrario se muestra un mensaje de error y se retorna false.
 {
     std::cin >> value;
 
