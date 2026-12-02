@@ -10,12 +10,16 @@ struct Employee {
     std::string rol;
 };
 
+// Verifica el ID
 bool authenticateEmployee(const std::string& filePath, int id, const std::string& password, Employee& employee);
 
+// Agrega un empleado
 bool addEmployee(const std::string& filePath, const Employee& employee);
 
+// Quita un empleado
 bool removeEmployee(const std::string& filePath, int id);
 
+// Actualiza la info del empleado
 bool updateEmployee(const std::string& filePath, int id, const Employee& updatedEmployee);
 
 #endif
