@@ -155,7 +155,7 @@ git --version
 ### 5. Instalar requirements.txt
 
 En una terminal alojada en la raíz del proyecto ejecuta el siguiente comando:
-```pip install -r requiriments.txt```
+```pip install -r requirements.txt```
 
 ### 6. Compilar el proyecto
 

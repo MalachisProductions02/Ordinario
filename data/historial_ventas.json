@@ -89,6 +89,24 @@
             "propina": 0.0,
             "subtotal": 299.0,
             "total": 299.0
+        },
+        {
+            "empleado": "Administrador",
+            "fecha": "2026-12-01 18:12:10",
+            "id": "VENTA_1796170330396",
+            "metodo_pago": "Tarjeta",
+            "productos": [
+                {
+                    "cantidad": 1,
+                    "id": 1002,
+                    "nombre": "Cyberpunk 2077",
+                    "precio_unitario": 299.0,
+                    "subtotal": 299.0
+                }
+            ],
+            "propina": 296.01,
+            "subtotal": 299.0,
+            "total": 595.01
         }
     ]
 }
