@@ -1,5 +1,6 @@
 # MALACHIS STORE
 
+![Nazuna23](https://cdn.phototourl.com/anon/2026-12-03-e98b9a7e-594f-4a7f-9292-215ad1ef0b11.jpg)
 
 **Sistema de punto de venta para una tienda de videojuegos.**
 
@@ -26,6 +27,8 @@ El sistema sigue un flujo de operación que reproduce las actividades esenciales
 7. **Generación de tickets:** cada venta genera un comprobante de texto que conserva los detalles de la transacción.
 8. **Administración y reportes:** los empleados con permisos de gerente pueden gestionar otros empleados, modificar precios, reabastecer inventario y consultar reportes del historial de ventas.
 
+![Nazuna56](https://cdn.phototourl.com/anon/2026-12-03-611aa055-6544-44bf-be46-4a0b637435c6.jpg)
+
 ## Arquitectura y organización del código
 
 La lógica del sistema se encuentra separada en módulos independientes, cada uno con una responsabilidad específica. Los archivos de encabezado (`.h`) declaran las estructuras y funciones disponibles, mientras que los archivos de implementación (`.cpp`) contienen el desarrollo de sus operaciones.
@@ -42,6 +45,8 @@ La lógica del sistema se encuentra separada en módulos independientes, cada un
 | `employees.cpp` | Gestiona la autenticación, los registros de empleados y las operaciones administrativas relacionadas con ellos. |
 
 ### Persistencia de información
+
+![Nazuna34](https://cdn.phototourl.com/anon/2026-12-03-a942a8f6-03f6-4d21-b701-d6100c7696ad.jpg)
 
 MALACHIS STORE utiliza archivos JSON como mecanismo de almacenamiento local. Cada archivo mantiene una categoría específica de información:
 
