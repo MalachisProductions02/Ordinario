@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include "products.h"
 #include "cart.h"
@@ -8,6 +7,7 @@
 #include <limits>
 #include <fstream>
 #include <iomanip>
+#include <cstdlib>
 #include <nlohmann/json.hpp>
 
 using json = nlohmann::json;
@@ -15,7 +15,8 @@ using json = nlohmann::json;
 // HOLA
 
 void showMenu(const std::string &rol);
-bool showInteger(int &value); 
+bool showInteger(int &value);
+void clearScreen();
 
 int main()
 {
@@ -59,13 +60,9 @@ int main()
 
         return 1;
     }
-
     //Cambio realizado
-
-    void clearScreen()
-{
-    std::cout << "\033[2J\033[1;1H";
-}
+    clearScreen();
+   
     //Cambio
 
     std::cout << "\nBienvenido, " << empleado.nombre << ".\n";
@@ -100,6 +97,7 @@ int main()
             // Muestra los productos
         case 1:
         {
+	    clearScreen();
             displayProducts(productos, cantidadProductos);
             break;
         }
@@ -155,6 +153,7 @@ int main()
         // Muestra el carrito
         case 3:
         {
+	    clearScreen();
             displayCart(carrito);
             break;
         }
@@ -187,6 +186,7 @@ int main()
         // Procesa el pago
         case 5:
         {
+	    clearScreen();
             if (carrito.cantidad == 0)
             {
                 std::cout << "\nEl carrito se encuentra vacio.\n";
@@ -403,6 +403,7 @@ int main()
 
         case 7: // Administracion de empleados; esto se requiere para que solo el gerente pueda registrar, eliminar o modificar empleados de la tienda de la cual realiza la serie de if's para condicionar las acciones cada rol, todo esto se guarda en el archivo de empleados.json.
         {
+	    clearScreen();
             if (empleado.rol != "gerente") // para este caso se utiliza para dar por invalido el requerimiento por falta de permisos y el break para salir del bucle y finalizar la ejecucion.
             {
                 std::cout << "\nAcceso denegado. Se requieren permisos de gerente.\n";
@@ -438,7 +439,7 @@ int main()
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 std::getline(std::cin, nuevoEmpleado.nombre);
 
-                std::cout << "Password.\build: ";
+                std::cout << "Password: ";
                 std::cin >> nuevoEmpleado.password;
 
                 std::cout << "Rol (gerente/cajero): ";
@@ -494,7 +495,7 @@ int main()
                 std::cout << "Nueva contraseña: "; //Actualiza la contraseña del empleado, utilizando std::cin para leer la nueva contraseña.
                 std::cin >> empleadoActualizado.password;
 
-                std::cout << "Nuevo rol (gerente/cajero): "; > //Determina el rol del empleado, utilizando std::cin para leer el nuevo rol.
+                std::cout << "Nuevo rol (gerente/cajero): "; //Determina el rol del empleado, utilizando std::cin para leer el nuevo rol.
                 std::cin >> empleadoActualizado.rol;
 
                 if (updateEmployee("data/empleados.json", idModificar, empleadoActualizado))
@@ -593,7 +594,7 @@ int main()
                     break;
                 }
 
-                productos->stock += cantidad; //Actuliza el stock del producto sumando la cantidad ingresada por el usuario al stock del mismo.
+                producto->stock += cantidad; //Actuliza el stock del producto sumando la cantidad ingresada por el usuario al stock del mismo.
 
                 std::cout << "\nStock actualizado correctamente.\n"; //Valideacion de que el stock se actualizo correctamente y se muestra el nuevo stock del producto.
                 std::cout << "Nuevo stock: " << producto->stock << "\n";
@@ -620,6 +621,7 @@ int main()
 
         case 9: // Reportes de ventas; esto se requiere para que solo el que tenga rol gerente pueda ver el historial de ventas y los ingresos totales de la tienda, esto se realiza mediante la lectura del archivo historial_ventas.json y se muestra en pantalla.
         {
+	    clearScreen();
             if (empleado.rol != "gerente") { //Validacion de que el empleado tenga el rol de gerente, de lo contrario se muestra un mensaje de acceso denegado.
                 std::cout << "\nAcceso denegado. Se requieren permisos de gerente.\n";
                 break;
@@ -732,4 +734,8 @@ bool showInteger(int &value) //Valida que la entrada del usuario sea un numero e
     }
 
     return true;
+}
+
+void clearScreen() {
+	system("cls");
 }
