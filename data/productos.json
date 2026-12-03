@@ -11,8 +11,8 @@
             "categoria": "RPG",
             "id": 1002,
             "nombre": "Cyberpunk 2077",
-            "precio": 299.0,
-            "stock": 27
+            "precio": 100.0,
+            "stock": 586
         },
         {
             "categoria": "RPG",
