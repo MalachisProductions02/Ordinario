@@ -59,7 +59,7 @@ int main()
         return 1;
     }
 
-    //Cambio
+    //Cambio realizado
 
     void clearScreen()
 {
