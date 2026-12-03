@@ -1,10 +1,81 @@
 # MALACHIS STORE
 
-Sistema de puntos de venta para una tienda de videojuegos.
 
-Proyecto académico con el objetivo de aplicar lo aprendido en este Primer Semestre de Igeniería en Desarrollo de Software y Tecnología utilizando una arquitectura siendo el núcleo de lógica de negocio C++, utilizando un servidor web con Python (Flask) y una interfaz construida con HTML, CSS y JavaScript.
+**Sistema de punto de venta para una tienda de videojuegos.**
 
-El objetivo es desarrollar un sistema modular que permita administrar un catálogo de videojuegos, procesar ventas y gestionar las operaciones de una tienda.
+## Descripción del proyecto
+
+MALACHIS STORE es un proyecto académico desarrollado con el objetivo de aplicar los conocimientos adquiridos durante el primer semestre de Ingeniería en Desarrollo de Software y Tecnología, mediante la construcción de un sistema de punto de venta funcional, modular y estructurado.
+
+El proyecto está diseñado para administrar las operaciones principales de una tienda de videojuegos, permitiendo gestionar un catálogo de productos, controlar existencias, procesar compras, administrar empleados y generar registros de las ventas realizadas.
+
+El núcleo del sistema está desarrollado en **C++**, lenguaje encargado de ejecutar la lógica de negocio y coordinar las operaciones fundamentales del punto de venta. Para la persistencia de información se utilizan archivos **JSON**, que permiten almacenar y recuperar los datos necesarios sin depender de un sistema gestor de bases de datos externo.
+
+A diferencia de una implementación tradicional que concentra todas las operaciones en un único archivo, MALACHIS STORE utiliza una **arquitectura modular**, distribuyendo las responsabilidades del programa en diferentes componentes. Esta organización permite mantener una separación entre las operaciones del catálogo, carrito de compras, procesamiento de pagos, administración de empleados y registro de ventas.
+
+## Funcionamiento general
+
+El sistema sigue un flujo de operación que reproduce las actividades esenciales de un punto de venta:
+
+1. **Autenticación de empleados:** al iniciar el programa, se solicita un identificador y una contraseña. Las credenciales se verifican mediante los registros almacenados en `empleados.json`.
+2. **Control de acceso:** una vez autenticado, el sistema identifica el rol del empleado y determina las operaciones administrativas a las que puede acceder.
+3. **Administración del catálogo:** los productos se cargan desde archivos JSON y pueden consultarse mediante su identificador. Cada producto contiene información como nombre, precio y existencias.
+4. **Gestión del carrito:** permite agregar productos, modificar las cantidades mediante las operaciones disponibles, eliminar elementos y calcular los importes correspondientes.
+5. **Procesamiento de pagos:** contempla pagos simulados en efectivo y tarjeta, incluyendo validaciones de saldo y cálculo de propinas.
+6. **Registro de ventas:** al completar una compra, se genera un registro con la información de la operación, los productos vendidos, el método de pago y los importes correspondientes.
+7. **Generación de tickets:** cada venta genera un comprobante de texto que conserva los detalles de la transacción.
+8. **Administración y reportes:** los empleados con permisos de gerente pueden gestionar otros empleados, modificar precios, reabastecer inventario y consultar reportes del historial de ventas.
+
+## Arquitectura y organización del código
+
+La lógica del sistema se encuentra separada en módulos independientes, cada uno con una responsabilidad específica. Los archivos de encabezado (`.h`) declaran las estructuras y funciones disponibles, mientras que los archivos de implementación (`.cpp`) contienen el desarrollo de sus operaciones.
+
+### Módulos principales de C++
+
+| Módulo | Responsabilidad |
+| --- | --- |
+| `main.cpp` | Punto de entrada del programa. Coordina el flujo de ejecución, autenticación, menús y comunicación entre los módulos. |
+| `products.cpp` | Carga, consulta y almacenamiento del catálogo de productos. También permite localizar productos mediante su ID. |
+| `cart.cpp` | Gestiona el carrito de compras, las cantidades de productos y el cálculo de subtotales y totales. |
+| `payment.cpp` | Procesa los pagos simulados, valida las operaciones bancarias y calcula las propinas y el cambio. |
+| `sales.cpp` | Registra las ventas realizadas, actualiza el historial y genera los tickets correspondientes. |
+| `employees.cpp` | Gestiona la autenticación, los registros de empleados y las operaciones administrativas relacionadas con ellos. |
+
+### Persistencia de información
+
+MALACHIS STORE utiliza archivos JSON como mecanismo de almacenamiento local. Cada archivo mantiene una categoría específica de información:
+
+| Archivo | Información almacenada |
+| --- | --- |
+| `productos.json` | Catálogo de videojuegos, precios y existencias. |
+| `empleados.json` | Identificadores, credenciales y roles de los empleados. |
+| `banco.json` | Tarjetas virtuales y saldos utilizados para simular pagos bancarios. |
+| `historial_ventas.json` | Registro histórico de las transacciones realizadas. |
+
+La biblioteca `nlohmann/json` permite que C++ interprete, consulte y modifique estos archivos mediante estructuras JSON, facilitando la persistencia de los datos entre distintas ejecuciones del programa.
+
+### Separación de responsabilidades
+
+La arquitectura modular evita que todas las operaciones dependan directamente de `main.cpp`. En su lugar, el archivo principal actúa como coordinador y utiliza las funciones declaradas en los distintos módulos.
+
+Esta separación permite modificar o ampliar una funcionalidad sin tener que alterar innecesariamente el resto del sistema. Por ejemplo, las operaciones de pago se encuentran aisladas de la administración del catálogo, mientras que el registro de ventas tiene su propio módulo para conservar la información de las transacciones.
+
+El resultado es una estructura más organizada, reutilizable y mantenible, que facilita tanto el desarrollo como la detección y corrección de errores.
+
+## Objetivo académico
+
+Además de desarrollar un sistema funcional, MALACHIS STORE busca poner en práctica conceptos fundamentales de programación y desarrollo de software, entre ellos:
+
+- Programación modular y separación de responsabilidades.
+- Programación estructurada en C++.
+- Uso de estructuras, funciones y manejo de memoria.
+- Lectura, escritura y manipulación de archivos JSON.
+- Validación de datos y manejo de errores.
+- Implementación de operaciones CRUD.
+- Manejo de inventarios y procesamiento de transacciones.
+- Organización de proyectos mediante CMake y Ninja.
+
+El proyecto representa una aplicación práctica de los conocimientos del primer semestre, integrando diferentes conceptos en un mismo sistema y priorizando una arquitectura que permita su mantenimiento y crecimiento futuro.
 
 ---
 
@@ -28,9 +99,9 @@ El objetivo es desarrollar un sistema modular que permita administrar un catálo
 - [x] Gestión de empleados y roles.
 - [x] Panel de administración.
 
-### En desarrollo
-- [ ] Interfaz web.
-- [ ] Despliegue en línea.
+### Descartado
+- ~~Interfaz web~~.
+- ~~Despliegue en línea~~.
 
 ---
 
