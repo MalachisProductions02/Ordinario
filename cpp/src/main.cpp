@@ -59,6 +59,14 @@ int main()
         return 1;
     }
 
+    //Cambio
+
+    void clearScreen()
+{
+    std::cout << "\033[2J\033[1;1H";
+}
+    //Cambio
+
     std::cout << "\nBienvenido, " << empleado.nombre << ".\n";
     std::cout << "Rol: " << empleado.rol << ".\n";
 
@@ -372,7 +380,7 @@ int main()
             break;
         }
 
-        case 6: // para este caso se utiliza para dar por invalido la compra y el break para salir del bucle y finalizar la ejecucion del programa.
+        case 6: // Para este caso se utiliza para dar por invalido la compra y el break para salir del bucle y finalizar la ejecucion del programa.
         {
             std::cout << "\nCompra cancelada.\n";
             freeCart(carrito);
@@ -438,7 +446,7 @@ int main()
 
                 std::cout << "\nID del empleado que desea eliminar: ";
 
-                if (!showInteger(idEliminar))
+                if (!showInteger(idEliminar)) //Comprobacion de que el ID sea valido, de lo contrario se muestra un mensaje de error.
                 {
                     std::cout << "ID invalido.\n";
                     break;
@@ -466,14 +474,14 @@ int main()
                     break;
                 }
 
-                std::cout << "Nuevo nombre: ";
+                std::cout << "Nuevo nombre: "; //Realiza la lectura del nuevo nombre del empleado, utilizando std::getline para permitir espacios en el nombre.
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 std::getline(std::cin, empleadoActualizado.nombre);
 
-                std::cout << "Nueva contraseña: ";
+                std::cout << "Nueva contraseña: "; //Actualiza la contraseña del empleado, utilizando std::cin para leer la nueva contraseña.
                 std::cin >> empleadoActualizado.password;
 
-                std::cout << "Nuevo rol (gerente/cajero): ";
+                std::cout << "Nuevo rol (gerente/cajero): "; > //Determina el rol del empleado, utilizando std::cin para leer el nuevo rol.
                 std::cin >> empleadoActualizado.rol;
 
                 if (updateEmployee("data/empleados.json", idModificar, empleadoActualizado))
@@ -646,7 +654,7 @@ int main()
             std::cout << "Ingresos totales $" << totalIngresos << "\n";
             std::cout << "\n--- HISTORIAL DE VENTAS ---\n";
 
-            for (const auto& venta : historialVentas["ventas"]) {
+            for (const auto& venta : historialVentas["ventas"]) { //Guarda los valores de cada venta en el historial de ventas y los muestra en pantalla, incluyendo el ID, fecha, empleado, metodo de pago, subtotal, propina y total de cada venta.
                 std::cout << "\nID: " << venta.value("id", "Sin ID") << "\n";
                 std::cout << "Fecha: " << venta.value("fecha", "Sin fecha") << "\n";
                 std::cout << "Empleado: " << venta.value("empleado", "Sin empleado") << "\n";
